@@ -1,0 +1,11 @@
+# OS / editor noise
+.DS_Store
+Thumbs.db
+*.swp
+.vscode/
+.idea/
+
+# Packet Tracer backups and temp files
+*.pka~
+*.pkt.bak
+*.tmp

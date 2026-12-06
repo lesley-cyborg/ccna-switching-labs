@@ -1,0 +1,44 @@
+! SW2 - backup root (secondary)
+enable
+configure terminal
+hostname SW2
+no ip domain-lookup
+vtp mode transparent
+vlan 10
+ name Students
+vlan 20
+ name Staff
+vlan 99
+ name Management
+vlan 999
+ name Parking-Native
+spanning-tree mode rapid-pvst
+spanning-tree vlan 10,20,99 root secondary
+interface range g0/1-2
+ description Trunk
+ switchport mode trunk
+ switchport nonegotiate
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 10,20,99
+! Park every port first, then open only the ones in use
+interface range fa0/1-24
+ switchport mode access
+ switchport access vlan 999
+ shutdown
+interface range fa0/1-10
+ description Student desks
+ switchport access vlan 10
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ no shutdown
+interface range fa0/11-20
+ description Staff desks
+ switchport access vlan 20
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ no shutdown
+interface vlan 99
+ ip address 192.168.99.2 255.255.255.0
+ no shutdown
+end
+copy running-config startup-config
