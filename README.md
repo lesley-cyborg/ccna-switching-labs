@@ -100,7 +100,7 @@ See [docs/troubleshooting.md](docs/troubleshooting.md) for five deliberately inj
 
 ## Tools
 
-- Cisco Packet Tracer (7.x or 8.x), Catalyst 2960 switches, PC-PT end devices
+- Cisco Packet Tracer (8.x or 9.x), Catalyst 2960 switches, PC-PT end devices
 
 ## License
 
