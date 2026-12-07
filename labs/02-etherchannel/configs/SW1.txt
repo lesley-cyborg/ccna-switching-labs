@@ -1,0 +1,38 @@
+! SW1 - distribution switch, root bridge
+! Po1 to SW2 = LACP (active) | Po2 to SW3 = PAgP (desirable)
+enable
+configure terminal
+hostname SW1
+no ip domain-lookup
+vtp mode transparent
+vlan 10
+ name Users
+vlan 99
+ name Management
+vlan 999
+ name Parking-Native
+spanning-tree mode rapid-pvst
+spanning-tree vlan 10,99 root primary
+! Bundle 1 - LACP to SW2
+interface range fa0/23-24
+ description Member of Po1 to SW2 (LACP)
+ channel-group 1 mode active
+interface port-channel 1
+ description LACP bundle to SW2
+ switchport mode trunk
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 10,99
+! Bundle 2 - PAgP to SW3
+interface range fa0/21-22
+ description Member of Po2 to SW3 (PAgP)
+ channel-group 2 mode desirable
+interface port-channel 2
+ description PAgP bundle to SW3
+ switchport mode trunk
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 10,99
+interface vlan 99
+ ip address 192.168.99.1 255.255.255.0
+ no shutdown
+end
+copy running-config startup-config

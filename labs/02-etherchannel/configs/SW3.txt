@@ -1,0 +1,43 @@
+! SW3 - access switch
+! Po2 to SW1 = PAgP (auto) | Po3 to SW2 = static (on)
+enable
+configure terminal
+hostname SW3
+no ip domain-lookup
+vtp mode transparent
+vlan 10
+ name Users
+vlan 99
+ name Management
+vlan 999
+ name Parking-Native
+spanning-tree mode rapid-pvst
+! Bundle 2 - PAgP to SW1
+interface range fa0/21-22
+ description Member of Po2 to SW1 (PAgP)
+ channel-group 2 mode auto
+interface port-channel 2
+ description PAgP bundle to SW1
+ switchport mode trunk
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 10,99
+! Bundle 3 - static (no protocol) to SW2
+interface range fa0/19-20
+ description Member of Po3 to SW2 (static)
+ channel-group 3 mode on
+interface port-channel 3
+ description Static bundle to SW2
+ switchport mode trunk
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 10,99
+interface fa0/1
+ description PC2
+ switchport mode access
+ switchport access vlan 10
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+interface vlan 99
+ ip address 192.168.99.3 255.255.255.0
+ no shutdown
+end
+copy running-config startup-config

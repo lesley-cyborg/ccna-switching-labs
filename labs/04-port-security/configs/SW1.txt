@@ -1,0 +1,56 @@
+! SW1 - access switch with three port-security violation modes
+enable
+configure terminal
+hostname SW1
+no ip domain-lookup
+vtp mode transparent
+vlan 10
+ name Users
+vlan 999
+ name Parking
+! Park everything first, then open only the ports in use
+interface range fa0/1-24
+ switchport mode access
+ switchport access vlan 999
+ shutdown
+! fa0/1 - strict: violation shuts the port (err-disabled)
+interface fa0/1
+ description PC1 - violation SHUTDOWN
+ switchport access vlan 10
+ switchport port-security
+ switchport port-security maximum 1
+ switchport port-security mac-address sticky
+ switchport port-security violation shutdown
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ no shutdown
+! fa0/2 - restrict: drops offending frames, logs, counts, stays up
+interface fa0/2
+ description PC2 - violation RESTRICT
+ switchport access vlan 10
+ switchport port-security
+ switchport port-security maximum 1
+ switchport port-security mac-address sticky
+ switchport port-security violation restrict
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ no shutdown
+! fa0/3 - protect: drops offending frames silently, stays up
+interface fa0/3
+ description PC3 - violation PROTECT
+ switchport access vlan 10
+ switchport port-security
+ switchport port-security maximum 1
+ switchport port-security mac-address sticky
+ switchport port-security violation protect
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ no shutdown
+end
+copy running-config startup-config
+
+! ---- OPTIONAL: automatic recovery of err-disabled ports ----
+! configure terminal
+! errdisable recovery cause psecure-violation
+! errdisable recovery interval 300
+! end

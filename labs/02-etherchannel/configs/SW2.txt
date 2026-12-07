@@ -1,0 +1,44 @@
+! SW2 - access switch, backup root
+! Po1 to SW1 = LACP (passive) | Po3 to SW3 = static (on)
+enable
+configure terminal
+hostname SW2
+no ip domain-lookup
+vtp mode transparent
+vlan 10
+ name Users
+vlan 99
+ name Management
+vlan 999
+ name Parking-Native
+spanning-tree mode rapid-pvst
+spanning-tree vlan 10,99 root secondary
+! Bundle 1 - LACP to SW1
+interface range fa0/23-24
+ description Member of Po1 to SW1 (LACP)
+ channel-group 1 mode passive
+interface port-channel 1
+ description LACP bundle to SW1
+ switchport mode trunk
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 10,99
+! Bundle 3 - static (no protocol) to SW3
+interface range fa0/19-20
+ description Member of Po3 to SW3 (static)
+ channel-group 3 mode on
+interface port-channel 3
+ description Static bundle to SW3
+ switchport mode trunk
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 10,99
+interface fa0/1
+ description PC1
+ switchport mode access
+ switchport access vlan 10
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+interface vlan 99
+ ip address 192.168.99.2 255.255.255.0
+ no shutdown
+end
+copy running-config startup-config
