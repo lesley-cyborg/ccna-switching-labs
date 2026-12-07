@@ -1,0 +1,52 @@
+! DRILL - contains deliberate faults
+enable
+configure terminal
+hostname SW1
+no ip domain-lookup
+vtp mode transparent
+vlan 10
+ name Users
+vlan 999
+ name Parking
+interface range fa0/2-24
+ switchport mode access
+ switchport access vlan 999
+ shutdown
+interface fa0/1
+ switchport access vlan 10
+ switchport port-security
+ switchport port-security maximum 1
+ switchport port-security mac-address sticky
+ switchport port-security violation shutdown
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ no shutdown
+interface fa0/2
+ switchport access vlan 10
+ switchport port-security
+ switchport port-security maximum 3
+ switchport port-security mac-address sticky
+ switchport port-security violation shutdown
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ no shutdown
+interface fa0/3
+ switchport access vlan 10
+ switchport port-security
+ switchport port-security maximum 1
+ switchport port-security mac-address sticky
+ switchport port-security violation protect
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ no shutdown
+interface fa0/4
+ switchport access vlan 10
+ switchport port-security
+ switchport port-security maximum 1
+ switchport port-security mac-address sticky
+ switchport port-security violation restrict
+ spanning-tree portfast
+ no shutdown
+errdisable recovery cause bpduguard
+errdisable recovery interval 60
+end

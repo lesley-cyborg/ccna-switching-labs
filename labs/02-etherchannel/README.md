@@ -43,7 +43,7 @@ Three 2960 switches in a triangle, each side being a two-cable bundle. Use coppe
 
 ## How to run it
 
-1. Place three 2960 switches and two PCs, then cable as in the table.
+1. Place three 2960 switches and two PCs, then cable as in the table. If a switch was used in an earlier lab, reset it first (`erase startup-config`, `delete vlan.dat`, `reload`) so old shutdown ports do not carry over.
 2. Paste `configs/SW1.txt`, `SW2.txt`, `SW3.txt`.
 3. Set the PC addresses (mask 255.255.255.0, no gateway needed).
 4. Give the bundles about 30 seconds to negotiate, then verify.
@@ -64,6 +64,10 @@ After the failover test, `no shutdown` the member and watch it rejoin.
 ## Troubleshooting drill
 
 See [docs/troubleshooting.md](docs/troubleshooting.md): five faults (passive/passive, LACP vs PAgP, static vs dynamic, inconsistent member, speed mismatch) with diagnosis and fixes.
+
+## Blind drill
+
+Once the guided tickets are done, try the [blind drill](drills/README.md): pre-broken configs and symptoms only. The answers live in a separate [answer key](drills/ANSWER-KEY.md), so no peeking.
 
 ## Key takeaways
 

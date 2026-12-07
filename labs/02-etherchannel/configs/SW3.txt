@@ -16,6 +16,7 @@ spanning-tree mode rapid-pvst
 interface range fa0/21-22
  description Member of Po2 to SW1 (PAgP)
  channel-group 2 mode auto
+ no shutdown
 interface port-channel 2
  description PAgP bundle to SW1
  switchport mode trunk
@@ -25,6 +26,7 @@ interface port-channel 2
 interface range fa0/19-20
  description Member of Po3 to SW2 (static)
  channel-group 3 mode on
+ no shutdown
 interface port-channel 3
  description Static bundle to SW2
  switchport mode trunk
@@ -36,6 +38,7 @@ interface fa0/1
  switchport access vlan 10
  spanning-tree portfast
  spanning-tree bpduguard enable
+ no shutdown
 interface vlan 99
  ip address 192.168.99.3 255.255.255.0
  no shutdown

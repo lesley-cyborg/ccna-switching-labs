@@ -17,6 +17,7 @@ spanning-tree vlan 10,99 root primary
 interface range fa0/23-24
  description Member of Po1 to SW2 (LACP)
  channel-group 1 mode active
+ no shutdown
 interface port-channel 1
  description LACP bundle to SW2
  switchport mode trunk
@@ -26,6 +27,7 @@ interface port-channel 1
 interface range fa0/21-22
  description Member of Po2 to SW3 (PAgP)
  channel-group 2 mode desirable
+ no shutdown
 interface port-channel 2
  description PAgP bundle to SW3
  switchport mode trunk

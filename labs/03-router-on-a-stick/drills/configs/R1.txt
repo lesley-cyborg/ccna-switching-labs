@@ -1,0 +1,19 @@
+! DRILL - contains deliberate faults
+enable
+configure terminal
+hostname R1
+no ip domain-lookup
+interface g0/0
+ description Trunk to SW1
+interface g0/0.10
+ encapsulation dot1Q 10
+ ip address 192.168.10.1 255.255.255.0
+interface g0/0.20
+ encapsulation dot1Q 200
+ ip address 192.168.20.1 255.255.255.0
+interface g0/0.99
+ encapsulation dot1Q 99
+ ip address 192.168.99.1 255.255.255.0
+interface g0/0.999
+ encapsulation dot1Q 999
+end

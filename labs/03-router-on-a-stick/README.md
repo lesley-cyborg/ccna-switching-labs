@@ -66,6 +66,10 @@ Devices: one Cisco 2911 (or 1941) router, one 2960 switch, four PCs. Cable R1 g0
 
 See [docs/troubleshooting.md](docs/troubleshooting.md): five faults (wrong dot1Q ID, interface shut, VLAN pruned from the trunk, wrong PC gateway, trunk set to access) with diagnosis and fixes.
 
+## Blind drill
+
+Once the guided tickets are done, try the [blind drill](drills/README.md): pre-broken configs and symptoms only. The answers live in a separate [answer key](drills/ANSWER-KEY.md), so no peeking.
+
 ## Key takeaways
 
 - Inter-VLAN traffic goes up to the router and back down the same cable, which is why it is called "on a stick" and why that link is a bottleneck in bigger networks.

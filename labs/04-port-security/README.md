@@ -60,6 +60,10 @@ Run `show port-security interface fa0/1` after each step to see the port status,
 
 See [docs/troubleshooting.md](docs/troubleshooting.md): five real-world scenarios (rogue device, dynamic port, replaced PC, hub on a restricted port, unsaved sticky MACs) plus a violation-mode comparison.
 
+## Blind drill
+
+Once the guided tickets are done, try the [blind drill](drills/README.md): pre-broken configs and symptoms only. The answers live in a separate [answer key](drills/ANSWER-KEY.md), so no peeking.
+
 ## Key takeaways
 
 - Port security works at layer 2 on access ports, keyed on source MAC addresses.

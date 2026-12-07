@@ -17,6 +17,7 @@ spanning-tree vlan 10,99 root secondary
 interface range fa0/23-24
  description Member of Po1 to SW1 (LACP)
  channel-group 1 mode passive
+ no shutdown
 interface port-channel 1
  description LACP bundle to SW1
  switchport mode trunk
@@ -26,6 +27,7 @@ interface port-channel 1
 interface range fa0/19-20
  description Member of Po3 to SW3 (static)
  channel-group 3 mode on
+ no shutdown
 interface port-channel 3
  description Static bundle to SW3
  switchport mode trunk
@@ -37,6 +39,7 @@ interface fa0/1
  switchport access vlan 10
  spanning-tree portfast
  spanning-tree bpduguard enable
+ no shutdown
 interface vlan 99
  ip address 192.168.99.2 255.255.255.0
  no shutdown
